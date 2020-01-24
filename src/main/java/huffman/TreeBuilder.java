@@ -11,7 +11,10 @@ final class TreeBuilder {
         int[] freq = Frequency.count(input);
         PriorityQueue<Node> queue = new PriorityQueue<Node>(new Comparator<Node>() {
             public int compare(Node left, Node right) {
-                return left.freq - right.freq;
+                if (left.freq != right.freq) {
+                    return left.freq - right.freq;
+                }
+                return left.id - right.id;
             }
         });
         int nextId = 0;
