@@ -123,6 +123,13 @@ public final class Codec {
         byte[] payload = new byte[payloadLength];
         in.readFully(payload);
         byte[] output = new byte[size];
+        if (nodeCount == 1) {
+            int only = symbol[0];
+            for (int i = 0; i < size; i++) {
+                output[i] = (byte) only;
+            }
+            return output;
+        }
         int cursor = 0;
         int produced = 0;
         BitReader reader = new BitReader(payload);
