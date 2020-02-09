@@ -22,7 +22,13 @@ public final class Codec {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         DataOutputStream out = new DataOutputStream(buffer);
         if (input.length == 0) {
-            throw new IOException("empty input");
+            out.writeByte('H');
+            out.writeByte('U');
+            out.writeByte('F');
+            out.writeByte('1');
+            out.writeInt(0);
+            out.flush();
+            return buffer.toByteArray();
         }
         Node root = TreeBuilder.build(input);
         List<Node> order = new ArrayList<Node>();
