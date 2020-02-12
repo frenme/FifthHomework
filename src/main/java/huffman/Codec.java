@@ -88,7 +88,7 @@ public final class Codec {
         int f = in.readUnsignedByte();
         int one = in.readUnsignedByte();
         if (h != 'H' || u != 'U' || f != 'F' || one != '1') {
-            throw new IOException("bad header");
+            throw new IOException("bad magic");
         }
         int size = in.readInt();
         if (size < 0) {
